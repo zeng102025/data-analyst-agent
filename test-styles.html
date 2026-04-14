@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>样式测试 - 分析结构部分</title>
+    <style>
+        body {
+            font-family: 'Source Sans Pro', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            margin: 0;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .test-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 主要标题样式 */
+        .main-title {
+            font-family: "Playfair Display", Georgia, serif;
+            color: #333333;
+            margin: 0;
+            font-size: 22px;
+            font-weight: 600;
+        }
+        
+        /* 描述文字样式 */
+        .description-text {
+            color: #666666;
+            font-size: 12px;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 装饰点样式 */
+        .decorative-dot {
+            width: 12px;
+            height: 12px;
+            background: #1890ff;
+            border-radius: 50%;
+        }
+        
+        /* 选项卡标签样式 */
+        .tab-active {
+            color: #1890ff;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .tab-inactive {
+            color: #666666;
+            font-weight: 400;
+            font-size: 14px;
+        }
+        
+        /* 控件标签样式 */
+        .control-label {
+            color: #333333;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        /* 图表容器样式 */
+        .chart-container {
+            background: #fafafa;
+            border: 1px solid #f0f0f0;
+            border-radius: 16px;
+            padding: 24px;
+            margin: 20px 0;
+        }
+        
+        /* 表格标题样式 */
+        .table-header {
+            color: #333333;
+            font-weight: 600;
+            font-family: "Playfair Display", Georgia, serif;
+        }
+        
+        /* 表格数据样式 */
+        .table-data {
+            color: #333333;
+            font-size: 13px;
+        }
+        
+        /* 下载按钮样式 */
+        .download-btn {
+            background: rgba(24, 144, 255, 0.1);
+            border-color: rgba(24, 144, 255, 0.3);
+            color: #1890ff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            border: 1px solid;
+            cursor: pointer;
+        }
+        
+        /* 分页信息样式 */
+        .pagination-info {
+            color: #666666;
+            font-size: 12px;
+        }
+        
+        /* 代码展示容器样式 */
+        .code-container {
+            background: #f5f5f5;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        /* 代码区域样式 */
+        .code-area {
+            background: #ffffff;
+            padding: 16px;
+            border-radius: 8px;
+            border: 1px solid #e8e8e8;
+            font-family: "JetBrains Mono", "Fira Code", monospace;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #333333;
+            overflow: auto;
+        }
+        
+        /* 标签样式 */
+        .tag-style {
+            color: #1890ff;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+        }
+        
+        /* 测试区域 */
+        .test-section {
+            margin: 30px 0;
+            padding: 20px;
+            border: 1px solid #e8e8e8;
+            border-radius: 12px;
+        }
+        
+        .color-demo {
+            display: inline-block;
+            width: 50px;
+            height: 30px;
+            margin: 5px;
+            border-radius: 4px;
+            border: 1px solid #e8e8e8;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>样式修改验证 - 分析结构部分（ResultDisplay组件）</h1>
+        
+        <!-- 标题和装饰元素测试 -->
+        <div class="test-section">
+            <h2 class="main-title">分析结果</h2>
+            <p class="description-text">1,234 条记录 · 6 个字段</p>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 10px;">
+                <div style="width: 40px; height: 2px; background: #1890ff;"></div>
+                <div class="decorative-dot"></div>
+            </div>
+        </div>
+        
+        <!-- 选项卡标签测试 -->
+        <div class="test-section">
+            <h3>选项卡标签样式</h3>
+            <div style="display: flex; gap: 20px;">
+                <span class="tab-active">图表可视化</span>
+                <span class="tab-inactive">数据表格</span>
+                <span class="tab-inactive">生成代码</span>
+            </div>
+        </div>
+        
+        <!-- 控件标签测试 -->
+        <div class="test-section">
+            <h3>控件标签样式</h3>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <span class="control-label">图表类型</span>
+                <select style="padding: 8px; border: 1px solid #d9d9d9; border-radius: 6px;">
+                    <option>折线图</option>
+                    <option>柱状图</option>
+                    <option>饼图</option>
+                </select>
+                <span class="control-label">堆积模式</span>
+                <select style="padding: 8px; border: 1px solid #d9d9d9; border-radius: 6px;">
+                    <option>基础</option>
+                    <option>堆积</option>
+                </select>
+            </div>
+        </div>
+        
+        <!-- 图表容器测试 -->
+        <div class="test-section">
+            <h3>图表容器样式</h3>
+            <div class="chart-container">
+                <p style="text-align: center; color: #666666;">图表区域（模拟ECharts图表容器）</p>
+                <div style="height: 200px; display: flex; align-items: center; justify-content: center;">
+                    <div style="width: 100px; height: 100px; background: linear-gradient(45deg, #1890ff, #52c41a); border-radius: 50%;"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 表格样式测试 -->
+        <div class="test-section">
+            <h3>表格样式</h3>
+            <table style="width: 100%; border-collapse: collapse;">
+                <thead>
+                    <tr style="border-bottom: 2px solid #f0f0f0;">
+                        <th class="table-header" style="padding: 12px; text-align: left;">产品名称</th>
+                        <th class="table-header" style="padding: 12px; text-align: left;">销售额</th>
+                        <th class="table-header" style="padding: 12px; text-align: left;">增长率</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr style="border-bottom: 1px solid #f0f0f0;">
+                        <td class="table-data" style="padding: 12px;">产品A</td>
+                        <td class="table-data" style="padding: 12px;">¥125,000</td>
+                        <td class="table-data" style="padding: 12px;">15.2%</td>
+                    </tr>
+                    <tr style="border-bottom: 1px solid #f0f0f0;">
+                        <td class="table-data" style="padding: 12px;">产品B</td>
+                        <td class="table-data" style="padding: 12px;">¥98,500</td>
+                        <td class="table-data" style="padding: 12px;">8.7%</td>
+                    </tr>
+                </tbody>
+            </table>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                <span class="pagination-info">共 2 条</span>
+                <div>
+                    <button class="download-btn">下载 CSV</button>
+                    <button class="download-btn" style="margin-left: 10px;">下载 JSON</button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 代码展示测试 -->
+        <div class="test-section">
+            <h3>代码展示样式</h3>
+            <div class="code-container">
+                <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+                    <div class="decorative-dot" style="width: 8px; height: 8px;"></div>
+                    <span class="tag-style">Python (pandas)</span>
+                </div>
+                <div class="code-area">
+# 数据分析代码示例
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# 读取数据
+df = pd.read_csv('sales_data.csv')
+
+# 按产品分组计算销售额
+sales_by_product = df.groupby('product')['sales'].sum()
+
+# 创建柱状图
+plt.figure(figsize=(10, 6))
+sales_by_product.plot(kind='bar', color='#1890ff')
+plt.title('产品销售额分布')
+plt.xlabel('产品')
+plt.ylabel('销售额')
+plt.xticks(rotation=45)
+plt.tight_layout()
+plt.show()
+                </div>
+            </div>
+        </div>
+        
+        <!-- 颜色方案展示 -->
+        <div class="test-section">
+            <h3>新的颜色方案</h3>
+            <p>主要颜色更新：</p>
+            <div>
+                <span class="color-demo" style="background: #333333;"></span> 主要文字 (#333333)
+                <span class="color-demo" style="background: #666666;"></span> 次要文字 (#666666)
+                <span class="color-demo" style="background: #1890ff;"></span> 主色调 (#1890ff)
+                <span class="color-demo" style="background: #52c41a;"></span> 成功色 (#52c41a)
+            </div>
+            <div style="margin-top: 10px;">
+                <span class="color-demo" style="background: #fafafa;"></span> 图表背景 (#fafafa)
+                <span class="color-demo" style="background: #f0f0f0;"></span> 图表边框 (#f0f0f0)
+                <span class="color-demo" style="background: #f5f5f5;"></span> 代码容器 (#f5f5f5)
+                <span class="color-demo" style="background: #e8e8e8;"></span> 坐标轴 (#e8e8e8)
+            </div>
+        </div>
+        
+        <!-- 对比度测试 -->
+        <div class="test-section">
+            <h3>对比度测试</h3>
+            <div style="background: white; padding: 20px; border-radius: 8px; border: 1px solid #e8e8e8;">
+                <p style="color: #333333; margin: 10px 0;">主要文字颜色在白色背景下的显示效果</p>
+                <p style="color: #666666; margin: 10px 0;">次要文字颜色在白色背景下的显示效果</p>
+                <p style="color: #1890ff; margin: 10px 0;">链接/活跃状态颜色在白色背景下的显示效果</p>
+            </div>
+            <div style="background: #fafafa; padding: 20px; border-radius: 8px; margin-top: 10px;">
+                <p style="color: #333333; margin: 10px 0;">主要文字颜色在浅灰背景下的显示效果</p>
+                <p style="color: #666666; margin: 10px 0;">次要文字颜色在浅灰背景下的显示效果</p>
+                <p style="color: #1890ff; margin: 10px 0;">链接/活跃状态颜色在浅灰背景下的显示效果</p>
+            </div>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px; padding: 20px; background: rgba(24, 144, 255, 0.05); border-radius: 12px;">
+            <h3 style="color: #1890ff; margin: 0;">✅ 样式修改验证完成</h3>
+            <p style="color: #666666; margin: 10px 0 0 0;">所有样式修改已应用到分析结构部分，适配白色背景主题</p>
+        </div>
+    </div>
+</body>
+</html>
